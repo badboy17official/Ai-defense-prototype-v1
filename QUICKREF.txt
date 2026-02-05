@@ -1,0 +1,68 @@
+AI CYBER DEFENSE - Quick Reference
+====================================
+
+STARTING THE SERVER
+-------------------
+./start.sh
+OR
+source venv/bin/activate && python main.py
+
+SERVER INFO
+-----------
+URL: http://127.0.0.1:8000
+Docs: http://127.0.0.1:8000/docs
+
+TESTING
+-------
+python test_api.py
+
+SAMPLE CURL COMMANDS
+--------------------
+
+1. Health Check:
+curl http://127.0.0.1:8000/health
+
+2. Analyze Normal Traffic:
+curl -X POST http://127.0.0.1:8000/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"packet_count": 100, "port": 443, "duration": 5, "byte_rate": 1200, "unusual_payload": 0}'
+
+3. Analyze Suspicious Traffic:
+curl -X POST http://127.0.0.1:8000/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"packet_count": 15000, "port": 31337, "duration": 200, "byte_rate": 75000, "unusual_payload": 1}'
+
+4. Batch Analysis:
+curl -X POST http://127.0.0.1:8000/analyze/batch \
+  -H "Content-Type: application/json" \
+  -d '{"logs": [{"packet_count": 100, "port": 80, "duration": 5, "byte_rate": 1000, "unusual_payload": 0}]}'
+
+5. Get Stats:
+curl http://127.0.0.1:8000/stats
+
+STOPPING SERVER
+---------------
+Press CTRL+C in the terminal
+OR
+pkill -f "python main.py"
+
+THREAT SEVERITY LEVELS
+----------------------
+CRITICAL: Score ≥ 0.8
+HIGH:     Score ≥ 0.6
+MEDIUM:   Score ≥ 0.4
+LOW:      Score ≥ 0.2
+INFO:     Score < 0.2
+
+REQUIRED FIELDS
+---------------
+- packet_count (int)
+- port (int, 0-65535)
+- duration (float)
+- byte_rate (float)
+- unusual_payload (int, 0 or 1)
+
+OPTIONAL FIELDS
+---------------
+- source_ip (string)
+- dest_ip (string)
